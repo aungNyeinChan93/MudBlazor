@@ -1,0 +1,78 @@
+﻿@page "/buttons"
+@inject  ISnackbar Snackbar;
+<h3>Button</h3>
+
+<MudButton Variant="Variant.Filled" Color="Color.Primary">Primary</MudButton>
+<MudButton Variant="Variant.Filled" Color="Color.Primary" DropShadow="true">Primary</MudButton>
+<MudButton Variant="Variant.Outlined" Color="Color.Primary">Primary</MudButton>
+<MudButton Variant="Variant.Text" Color="Color.Primary">Primary</MudButton>
+<MudButton Variant="Variant.Filled" Color="Color.Secondary">Secondary</MudButton>
+<MudButton Variant="Variant.Outlined" Color="Color.Secondary">Secondary</MudButton>
+<MudButton Variant="Variant.Text" Color="Color.Secondary">Secondary</MudButton>
+<MudButton Variant="Variant.Filled" DropShadow="true" Color="Color.Tertiary">Tertiary</MudButton>
+
+
+<h3>Size</h3>
+
+<MudButton Variant="Variant.Filled" Color="Color.Surface" Size="Size.Small">Small</MudButton>
+<MudButton Variant="Variant.Filled" Color="Color.Surface" Size="Size.Medium">Medium</MudButton>
+<MudButton Variant="Variant.Filled" Color="Color.Surface" Size="Size.Large">Large</MudButton>
+
+<br />
+<br />
+<br />
+<br />
+<h3>Icon With FullWidth</h3>
+
+<MudButton StartIcon="@Icons.Material.Rounded.Save" Variant="Variant.Outlined" Color="Color.Warning" DropShadow="true" FullWidth="true">Button With full-width</MudButton>
+<MudButton StartIcon="@Icons.Material.Sharp.Save" Variant="Variant.Outlined" Color="Color.Warning" DropShadow="true" FullWidth="true">Button With full-width</MudButton>
+<MudButton Class="mt-4" EndIcon="@Icons.Material.Sharp.Save" Variant="Variant.Outlined" Color="Color.Warning" DropShadow="true" FullWidth="true">Button With full-width</MudButton>
+
+
+<MudFab Size="Size.Small" IconSize="Size.Large" IconColor="Color.Error" class="mt-3" StartIcon="@Icons.Material.Filled.PlusOne" Color="Color.Dark" />
+<MudIconButton Size="Size.Small" Class="mt-2" Icon="@Icons.Material.TwoTone.AccessibilityNew" Color="Color.Error" Variant="Variant.Outlined" />
+
+
+<MudButtonGroup Color="Color.Info" Variant="Variant.Filled">
+    <MudIconButton Size="Size.Medium" Class="mt-2" Icon="@Icons.Material.TwoTone.AccessibilityNew" Color="Color.Error" Variant="Variant.Outlined" />
+    <MudIconButton Size="Size.Small" Class="mt-2" Icon="@Icons.Material.TwoTone.AccessibilityNew" Color="Color.Error" Variant="Variant.Outlined" />
+    <MudButton Size="Size.Small"  StartIcon="@Icons.Material.Rounded.Save" Variant="Variant.Outlined" Color="Color.Warning" DropShadow="true" FullWidth="false">Button With full-width</MudButton>
+
+</MudButtonGroup>
+
+<br />
+<MudToggleIconButton ToggledIcon="@Icons.Material.Filled.AddHome" Color="Color.Error" ToggledColor="Color.Info" Icon="@Icons.Material.Filled.Place" IconColor="Color.Error" Size="Size.Large" @bind-Toggled="@status" />
+
+
+<h3>Alert</h3>
+
+<MudAlert Icon="@Icons.Material.Filled.BatteryAlert" Severity="Severity.Error" Variant="Variant.Filled">This is Test Alert</MudAlert>
+<MudAlert Severity="Severity.Info" Variant="Variant.Filled">This is Test Alert</MudAlert>
+<MudAlert Severity="Severity.Success" Variant="Variant.Filled">This is Test Alert</MudAlert>
+<MudAlert Severity="Severity.Success" Variant="Variant.Outlined">This is Test Alert</MudAlert>
+<MudAlert Severity="Severity.Success" Variant="Variant.Text">This is Test Alert</MudAlert>
+<MudAlert Severity="Severity.Info" Variant="Variant.Text">This is Test Alert</MudAlert>
+<MudAlert Severity="Severity.Warning" Variant="Variant.Text">This is Test Alert</MudAlert>
+
+@if (status)
+{
+    <MudAlert ShowCloseIcon="true" CloseIconClicked="CloseAlert" Severity="Severity.Normal" Variant="Variant.Text">This is Test Alert</MudAlert>
+}
+
+<MudButton Class="my-3" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Large" OnClick="TestSnack">SnackBar </MudButton>
+
+@code {
+
+    public bool status { get; set; } = true;    
+
+
+    private void CloseAlert()
+    {
+        status = !status;
+    }
+
+    private void TestSnack()
+    {
+        Snackbar.Add("Test Snack", Severity.Info);
+    }
+}
